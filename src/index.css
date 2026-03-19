@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+html,
+body,
+#root,
+#main-container {
+  width: 100%;
+  height: 100%;
+  background-color: #f5f5f5;
+}
+
+
+
+/* Navbar */
+#nav-bar {
+  width: 100%;
+  height: 70px;
+  background-color: #ffffff;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Left section */
+#left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#logo {
+  width: 190px;
+  height: 110px;
+  object-fit: cover;
+}
+
+
+/* Right section */
+#right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Button */
+#new-post-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#new-post-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
+}
+
+
+
+
+
+
+
+#post-container {
+  height: calc(100% - 70px);
+  width: 100%;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+  background-color: #f5f5f5;
+}
+
+/* Card */
+#posts {
+  width: 100%;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+#posts:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Image */
+#image {
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+}
+
+
+
+#image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+#posts:hover #image img {
+  transform: scale(1.05);
+}
+
+/* Details */
+#details {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#details-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#details-top h4 {
+  font-weight: 600;
+  color: #0000008a;
+}
+
+#details-top h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+#details h5 {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Buttons */
+#edit-remove-buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+}
+
+.button {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Edit button */
+.button:first-child {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.button:first-child:hover {
+  background-color: #4338ca;
+}
+
+/* Remove button */
+.button:last-child {
+  background-color: #ef4444;
+  color: white;
+}
+
+.button:last-child:hover {
+  background-color: #dc2626;
+}
+
+
+
+
+
+
+/* ------------Form.jsx------------ */
+
+#form-wrapper-edit {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 999;
+
+}
+
+
+
+#form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  background-color: white;
+}
+
+
+#form {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 450px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+
+#cross {
+  position: absolute;
+  z-index: 1;
+  top: 23%;
+  right: 35%;
+  font-size: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+#cross:hover {
+  transform: rotate(90deg);
+
+}
+
+input,
+textarea {
+  padding: 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+#buttons button {
+  width: 100%;
+  padding: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+#buttons button:hover {
+  background-color: #0056b3;
+}
+
+.error{
+  color: red;
+}
